@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ОГЭ 2021: Словообразование "Разные истории"</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f7ff;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 100, 200, 0.1);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px dashed #4dabf7;
+        }
+        
+        h1 {
+            color: #1c7ed6;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .emoji {
+            font-size: 2rem;
+        }
+        
+        .subtitle {
+            color: #5c7cfa;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .instructions {
+            background-color: #e7f5ff;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #339af0;
+        }
+        
+        .instructions h2 {
+            color: #1971c2;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .page {
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border: 2px solid #dee2e6;
+            transition: all 0.3s ease;
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+            border-color: #4dabf7;
+            box-shadow: 0 5px 15px rgba(77, 171, 247, 0.2);
+        }
+        
+        .page.completed {
+            border-color: #51cf66;
+            background-color: #f8fff9;
+        }
+        
+        .page h3 {
+            color: #1c7ed6;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .page-number {
+            background-color: #339af0;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .text-content {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .word-to-change {
+            font-weight: bold;
+            color: #1864ab;
+            background-color: #e7f5ff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-right: 5px;
+        }
+        
+        .input-container {
+            display: inline-block;
+            position: relative;
+            margin: 0 5px;
+            width: 120px;
+        }
+        
+        .answer-input {
+            padding: 6px 10px;
+            font-size: 1.1rem;
+            border: 2px solid #adb5bd;
+            border-radius: 8px;
+            width: 100%;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .answer-input:focus {
+            outline: none;
+            border-color: #339af0;
+            box-shadow: 0 0 0 2px rgba(51, 154, 240, 0.2);
+        }
+        
+        .correct {
+            border-color: #40c057;
+            background-color: #ebfbee;
+            color: #2b8a3e;
+        }
+        
+        .incorrect {
+            border-color: #fa5252;
+            background-color: #fff5f5;
+            color: #c92a2a;
+        }
+        
+        .feedback-icon {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1rem;
+        }
+        
+        .check-icon {
+            color: #40c057;
+        }
+        
+        .times-icon {
+            color: #fa5252;
+        }
+        
+        .explanation {
+            max-height: 0;
+            overflow: hidden;
+            margin-top: 0;
+            transition: max-height 0.5s ease, margin-top 0.3s ease;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 0 15px;
+        }
+        
+        .explanation.show {
+            max-height: 800px;
+            margin-top: 15px;
+            padding: 15px;
+        }
+        
+        .explanation h4 {
+            color: #1971c2;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .explanation-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        
+        .translation, .word-rule {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+        }
+        
+        .translation h5, .word-rule h5 {
+            color: #1c7ed6;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .correct-answer {
+            font-weight: bold;
+            color: #2b8a3e;
+            background-color: #ebfbee;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin: 0 5px;
+        }
+        
+        .user-answer {
+            font-weight: bold;
+            color: #c92a2a;
+            background-color: #fff5f5;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin: 0 5px;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        #check-btn {
+            background-color: #339af0;
+            color: white;
+        }
+        
+        #check-btn:hover:not(:disabled) {
+            background-color: #1c7ed6;
+            transform: translateY(-3px);
+        }
+        
+        #next-btn {
+            background-color: #51cf66;
+            color: white;
+        }
+        
+        #next-btn:hover:not(:disabled) {
+            background-color: #40c057;
+            transform: translateY(-3px);
+        }
+        
+        #restart-btn {
+            background-color: #ff6b6b;
+            color: white;
+        }
+        
+        #restart-btn:hover {
+            background-color: #fa5252;
+            transform: translateY(-3px);
+        }
+        
+        #restart-page-btn {
+            background-color: #ffa94d;
+            color: white;
+        }
+        
+        #restart-page-btn:hover {
+            background-color: #ff922b;
+            transform: translateY(-3px);
+        }
+        
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .progress-container {
+            background-color: #e9ecef;
+            height: 12px;
+            border-radius: 6px;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, #4dabf7, #339af0);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 6px;
+        }
+        
+        .progress-text {
+            text-align: center;
+            font-weight: bold;
+            color: #495057;
+            margin-bottom: 5px;
+        }
+        
+        .completion-message {
+            text-align: center;
+            padding: 50px 40px;
+            background: linear-gradient(135deg, #ebfbee 0%, #d3f9d8 100%);
+            border-radius: 20px;
+            border: 3px solid #51cf66;
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .celebration-text {
+            color: #2b8a3e;
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: pulse 1.5s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+        
+        .celebration-emoji {
+            font-size: 4rem;
+            margin: 20px 0;
+            animation: bounce 1s infinite alternate;
+        }
+        
+        @keyframes bounce {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-10px); }
+        }
+        
+        .completion-message h2 {
+            color: #2b8a3e;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .completion-message p {
+            font-size: 1.2rem;
+            color: #2b8a3e;
+            margin-bottom: 15px;
+        }
+        
+        .score-display {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #1c7ed6;
+            margin: 25px 0;
+            background-color: white;
+            padding: 15px 30px;
+            border-radius: 15px;
+            display: inline-block;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .text-content {
+                font-size: 1.1rem;
+            }
+            
+            .input-container {
+                width: 100px;
+                margin: 5px 3px;
+            }
+            
+            .answer-input {
+                font-size: 1rem;
+                padding: 5px 8px;
+            }
+            
+            .explanation-content {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            button {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .celebration-text {
+                font-size: 2.5rem;
+            }
+            
+            .celebration-emoji {
+                font-size: 3rem;
+            }
+        }
+        
+        .hint {
+            font-size: 0.9rem;
+            color: #868e96;
+            margin-top: 5px;
+            font-style: italic;
+            display: block;
+        }
+        
+        .word-hint {
+            color: #5c7cfa;
+            font-weight: bold;
+        }
+        
+        .hints-section {
+            background-color: #f1f3f5;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #4dabf7;
+        }
+        
+        .hints-section p {
+            margin-top: 0;
+            font-weight: bold;
+            color: #1864ab;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .word-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .word-item {
+            background-color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #dee2e6;
+            font-weight: bold;
+            color: #1864ab;
+        }
+        
+        .error-message {
+            background-color: #fff5f5;
+            border: 2px solid #fa5252;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .error-message h4 {
+            color: #c92a2a;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .task-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .status-correct {
+            color: #2b8a3e;
+            background-color: #ebfbee;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .status-incorrect {
+            color: #c92a2a;
+            background-color: #fff5f5;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .status-empty {
+            color: #495057;
+            background-color: #e9ecef;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .page-navigation {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .page-btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            border: 2px solid #dee2e6;
+            background-color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .page-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .page-btn.active {
+            background-color: #339af0;
+            color: white;
+            border-color: #339af0;
+        }
+        
+        .page-btn.completed {
+            background-color: #51cf66;
+            color: white;
+            border-color: #51cf66;
+        }
+        
+        .page-btn.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+            background-color: #e9ecef;
+        }
+        
+        .page-btn.locked:hover {
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .navigation-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px dashed #dee2e6;
+        }
+        
+        .nav-left, .nav-right {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .review-notice {
+            background-color: #fff3bf;
+            border: 2px solid #ffd43b;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+            color: #5c3c00;
+            display: none;
+        }
+        
+        .story-title {
+            color: #1971c2;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Стиль для страниц в режиме просмотра правильных ответов */
+        .review-mode .text-content .word-to-change + .input-container {
+            display: none;
+        }
+        
+        .review-mode .text-content .word-to-change::after {
+            content: " → ";
+            color: #666;
+            font-weight: normal;
+        }
+        
+        .review-mode .text-content .word-to-change + .correct-answer {
+            display: inline-block;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>
+                <span class="emoji">📚</span>
+                Word Formation Practice
+                <span class="emoji">✍️</span>
+            </h1>
+            <p class="subtitle">ОГЭ 2021: Словообразование на тему "Разные истории"</p>
+        </header>
+        
+        <div class="instructions">
+            <h2><i class="fas fa-info-circle"></i> Как работать с тренажером</h2>
+            <p>1. Каждое задание находится на отдельной странице (1-5).</p>
+            <p>2. Преобразуйте слова, данные <strong>ЗАГЛАВНЫМИ БУКВАМИ</strong>, и впишите их в поля.</p>
+            <p>3. После заполнения всех полей нажмите "Проверить ответы".</p>
+            <p>4. <strong>Следующая страница откроется только когда все ответы на текущей странице будут правильными</strong>.</p>
+            <p>5. После выполнения всех страниц вы получите поздравление!</p>
+            <p>6. <strong>После завершения всех страниц вы сможете нажимать на кнопки 1, 2, 3, 4, 5 для просмотра всех правильных ответов</strong>.</p>
+        </div>
+        
+        <div id="review-notice" class="review-notice">
+            <i class="fas fa-eye"></i> Режим просмотра: вы можете просматривать все выполненные задания с правильными ответами.
+        </div>
+        
+        <div class="page-navigation">
+            <button class="page-btn" data-page="0">
+                <i class="fas fa-file-alt"></i> Страница 1
+            </button>
+            <button class="page-btn locked" data-page="1">
+                <i class="fas fa-lock"></i> Страница 2
+            </button>
+            <button class="page-btn locked" data-page="2">
+                <i class="fas fa-lock"></i> Страница 3
+            </button>
+            <button class="page-btn locked" data-page="3">
+                <i class="fas fa-lock"></i> Страница 4
+            </button>
+            <button class="page-btn locked" data-page="4">
+                <i class="fas fa-lock"></i> Страница 5
+            </button>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="progress-text" id="progress-text">Страница 1 из 5</div>
+        
+        <div id="pages-container">
+            <!-- Страницы с заданиями будут вставлены сюда -->
+        </div>
+        
+        <div class="controls">
+            <button id="check-btn">
+                <i class="fas fa-check-circle"></i> Проверить ответы
+            </button>
+            <button id="next-btn" class="hidden">
+                <i class="fas fa-arrow-right"></i> Следующая страница
+            </button>
+            <button id="restart-page-btn">
+                <i class="fas fa-redo"></i> Начать страницу заново
+            </button>
+            <button id="restart-btn">
+                <i class="fas fa-sync-alt"></i> Начать всё заново
+            </button>
+        </div>
+        
+        <div class="navigation-controls">
+            <div class="nav-left">
+                <button id="prev-page-btn" class="hidden">
+                    <i class="fas fa-arrow-left"></i> Предыдущая страница
+                </button>
+            </div>
+            <div class="nav-right">
+                <button id="view-all-btn" class="hidden">
+                    <i class="fas fa-eye"></i> Просмотреть все
+                </button>
+            </div>
+        </div>
+        
+        <div id="error-message" class="error-message">
+            <h4><i class="fas fa-exclamation-triangle"></i> Обнаружены ошибки!</h4>
+            <p>Исправьте все ошибки, чтобы перейти к следующей странице.</p>
+            <p>Вы можете:</p>
+            <ol>
+                <li>Исправить неправильные ответы прямо сейчас</li>
+                <li>Использовать кнопку "Начать страницу заново", чтобы начать эту страницу заново</li>
+                <li>Прочитать пояснения к ошибкам для лучшего понимания</li>
+            </ol>
+        </div>
+        
+        <div class="completion-message" id="completion-message">
+            <div class="celebration-text">Excellent! You did it! 🎉</div>
+            <div class="celebration-emoji">🏆✨🎓🥇</div>
+            <h2><i class="fas fa-trophy"></i> Congratulations! <i class="fas fa-trophy"></i></h2>
+            <p>You have successfully completed all word formation exercises!</p>
+            <div class="score-display" id="score-display"></div>
+            <p>Your word formation skills have improved significantly!</p>
+            <p>You are now better prepared for the OGE English exam.</p>
+            <div style="margin-top: 30px;">
+                <button id="restart-from-completion" style="background-color: #4dabf7; margin-right: 15px;">
+                    <i class="fas fa-redo"></i> Try Again
+                </button>
+                <button id="review-pages" style="background-color: #9775fa;">
+                    <i class="fas fa-eye"></i> Review All Pages
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Данные заданий из ОГЭ 2021 (5 текстов)
+        const pagesData = [
+            {
+                id: 1,
+                title: "Page 1: A day at the beach",
+                content: `
+                    <div class="story-title"><i class="fas fa-umbrella-beach"></i> It was a hot summer day. Tom and his mum were heading to the beach.</div>
+                    Tom was only wearing shorts and a pair of sandals on his 
+                    <span class="word-to-change">FOOT</span> <div class="input-container"><input type="text" class="answer-input" data-page="0" data-word="0" placeholder="..."><div class="feedback-icon"></div></div>
+                    but he felt hot anyway. When they came to the beach, they found out that
+                    the sea <span class="word-to-change">NOT/BE</span> <div class="input-container"><input type="text" class="answer-input" data-page="0" data-word="1" placeholder="..."><div class="feedback-icon"></div></div>
+                    calm -- powerful waves were breaking on the shore.
+                    Mum <span class="word-to-change">STOP</span> <div class="input-container"><input type="text" class="answer-input" data-page="0" data-word="2" placeholder="..."><div class="feedback-icon"></div></div>
+                    in hesitation. "It's fine. I can easily swim in these waves," Tom wanted to demonstrate
+                    his swimming skills. But his mother said that they <span class="word-to-change">STAY</span> <div class="input-container"><input type="text" class="answer-input" data-page="0" data-word="3" placeholder="..."><div class="feedback-icon"></div></div>
+                    out of the water till the sea calmed down. Sitting close to <span class="word-to-change">THEY</span> <div class="input-container"><input type="text" class="answer-input" data-page="0" data-word="4" placeholder="..."><div class="feedback-icon"></div></div>
+                    was a boy about Tom's age. He was alone because his parents <span class="word-to-change">LEAVE</span> <div class="input-container"><input type="text" class="answer-input" data-page="0" data-word="5" placeholder="..."><div class="feedback-icon"></div></div>
+                    to buy some sandwiches. He came over and said his name was Gary. His
+                    shoulders <span class="word-to-change">COVER</span> <div class="input-container"><input type="text" class="answer-input" data-page="0" data-word="6" placeholder="..."><div class="feedback-icon"></div></div>
+                    with protective suntan lotion, but they looked red anyway.
+                    "It's getting <span class="word-to-change">HOT</span> <div class="input-container"><input type="text" class="answer-input" data-page="0" data-word="7" placeholder="..."><div class="feedback-icon"></div></div>
+                    every minute," said Gary. "How about a swim?"
+                    "No way," Tom's mother was definitely against the idea and Tom had to
+                    obey. "As you like," Gary said and headed for the water.
+                    The <span class="word-to-change">THREE</span> <div class="input-container"><input type="text" class="answer-input" data-page="0" data-word="8" placeholder="..."><div class="feedback-icon"></div></div>
+                    wave hit him hard and he lost his balance. Everything
+                    was happening very fast -- Gary fell down and went under the water.
+                    Fortunately, Tom and his mother were close enough to get him out in time.
+                `,
+                words: [
+                    {
+                        base: "FOOT",
+                        answer: "feet",
+                        translation: "ноги (множественное число)",
+                        explanation: "Неправильное образование множественного числа. Foot → feet. Аналогично: tooth → teeth, goose → geese."
+                    },
+                    {
+                        base: "NOT/BE",
+                        answer: "was not",
+                        translation: "не было",
+                        explanation: "Отрицательная форма глагола to be в прошедшем времени. В данном случае используется Past Simple для единственного числа."
+                    },
+                    {
+                        base: "STOP",
+                        answer: "stopped",
+                        translation: "остановилась",
+                        explanation: "Past Simple правильного глагола. Stop → stopped (удвоение конечной согласной перед -ed)."
+                    },
+                    {
+                        base: "STAY",
+                        answer: "would stay",
+                        translation: "останутся",
+                        explanation: "Условное наклонение. Would + инфинитив без to для выражения будущего в прошлом."
+                    },
+                    {
+                        base: "THEY",
+                        answer: "them",
+                        translation: "них, им (объектный падеж)",
+                        explanation: "Объектный падеж местоимения they → them. Используется после предлогов."
+                    },
+                    {
+                        base: "LEAVE",
+                        answer: "had left",
+                        translation: "ушли",
+                        explanation: "Past Perfect для действия, которое произошло раньше другого действия в прошлом."
+                    },
+                    {
+                        base: "COVER",
+                        answer: "were covered",
+                        translation: "были покрыты",
+                        explanation: "Passive Voice (страдательный залог) в Past Continuous."
+                    },
+                    {
+                        base: "HOT",
+                        answer: "hotter",
+                        translation: "жарче",
+                        explanation: "Сравнительная степень прилагательного hot → hotter (удвоение конечной согласной)."
+                    },
+                    {
+                        base: "THREE",
+                        answer: "third",
+                        translation: "третья (порядковое числительное)",
+                        explanation: "Порядковые числительные образуются добавлением -th к количественным. Three → third (исключение)."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "Page 2: Camping holiday in Bristol",
+                content: `
+                    <div class="story-title"><i class="fas fa-campground"></i> A few years ago I was on a camping holiday in Bristol.</div>
+                    There <span class="word-to-change">BE</span> <div class="input-container"><input type="text" class="answer-input" data-page="1" data-word="0" placeholder="..."><div class="feedback-icon"></div></div>
+                    lots of other girls from around the UK, but I was the only one from Scotland.
+                    The camp <span class="word-to-change">LOCATE</span> <div class="input-container"><input type="text" class="answer-input" data-page="1" data-word="1" placeholder="..."><div class="feedback-icon"></div></div>
+                    in the woods, not far from the river.
+                    The camp life was even <span class="word-to-change">INTERESTING</span> <div class="input-container"><input type="text" class="answer-input" data-page="1" data-word="2" placeholder="..."><div class="feedback-icon"></div></div>
+                    than I had expected.
+                    We enjoyed all kinds of camping activities -- sports and games, different
+                    shows and contests. Everything was fine apart from one incident that took
+                    me aback. Once, at lunchtime, when I <span class="word-to-change">EAT</span> <div class="input-container"><input type="text" class="answer-input" data-page="1" data-word="3" placeholder="..."><div class="feedback-icon"></div></div>
+                    ice cream,
+                    one of the girls asked: "So, do you have ice cream in Scotland?"
+                    I <span class="word-to-change">NOT/KNOW</span> <div class="input-container"><input type="text" class="answer-input" data-page="1" data-word="4" placeholder="..."><div class="feedback-icon"></div></div>
+                    how to react. My neighbour repeated her question.
+                    I nodded, "Yes." My answer provoked a wave of absurd questions about my
+                    country: "Have you ever seen a ghost in your castle?"
+                    "Do all Scottish <span class="word-to-change">MAN</span> <div class="input-container"><input type="text" class="answer-input" data-page="1" data-word="5" placeholder="..."><div class="feedback-icon"></div></div>
+                    wear checked skirts?"
+                    I <span class="word-to-change">FIND</span> <div class="input-container"><input type="text" class="answer-input" data-page="1" data-word="6" placeholder="..."><div class="feedback-icon"></div></div>
+                    out that some people believe silly stereotypes about
+                    Scotland. They believe that Scots really carry bagpipes in <span class="word-to-change">THEY</span> <div class="input-container"><input type="text" class="answer-input" data-page="1" data-word="7" placeholder="..."><div class="feedback-icon"></div></div>
+                    bags to play the instrument on the streets, and that Scots practise magic.
+                    At last, the girls said that they <span class="word-to-change">COME</span> <div class="input-container"><input type="text" class="answer-input" data-page="1" data-word="8" placeholder="..."><div class="feedback-icon"></div></div>
+                    to Scotland one day to
+                    see it with their own eyes and to separate the truth from the myths.
+                `,
+                words: [
+                    {
+                        base: "BE",
+                        answer: "were",
+                        translation: "были",
+                        explanation: "Past Simple глагола to be для множественного числа (lots of girls)."
+                    },
+                    {
+                        base: "LOCATE",
+                        answer: "was located",
+                        translation: "был расположен",
+                        explanation: "Passive Voice в Past Simple. Глагол locate → was located."
+                    },
+                    {
+                        base: "INTERESTING",
+                        answer: "more interesting",
+                        translation: "более интересной",
+                        explanation: "Сравнительная степень многосложного прилагательного. Interesting → more interesting."
+                    },
+                    {
+                        base: "EAT",
+                        answer: "was eating",
+                        translation: "ел",
+                        explanation: "Past Continuous для действия в процессе в определенный момент в прошлом."
+                    },
+                    {
+                        base: "NOT/KNOW",
+                        answer: "did not know",
+                        translation: "не знал",
+                        explanation: "Отрицательная форма Past Simple. Do not know → did not know."
+                    },
+                    {
+                        base: "MAN",
+                        answer: "men",
+                        translation: "мужчины",
+                        explanation: "Множественное число неправильного существительного man → men."
+                    },
+                    {
+                        base: "FIND",
+                        answer: "found",
+                        translation: "обнаружил, узнал",
+                        explanation: "Past Simple неправильного глагола find → found."
+                    },
+                    {
+                        base: "THEY",
+                        answer: "their",
+                        translation: "их",
+                        explanation: "Притяжательное местоимение they → their."
+                    },
+                    {
+                        base: "COME",
+                        answer: "would come",
+                        translation: "приедут",
+                        explanation: "Условное наклонение для выражения будущего в прошлом."
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "Page 3: Trip to China",
+                content: `
+                    <div class="story-title"><i class="fas fa-plane"></i> Susan's father often had to go to different countries on business.</div>
+                    That evening, he came home <span class="word-to-change">LATE</span> <div class="input-container"><input type="text" class="answer-input" data-page="2" data-word="0" placeholder="..."><div class="feedback-icon"></div></div>
+                    than usual. He looked tired.
+                    Susan <span class="word-to-change">KNOW</span> <div class="input-container"><input type="text" class="answer-input" data-page="2" data-word="1" placeholder="..."><div class="feedback-icon"></div></div>
+                    that the next week her father was going to China
+                    to discuss a new project.
+                    At dinner, her father asked Susan if she <span class="word-to-change">WANT</span> <div class="input-container"><input type="text" class="answer-input" data-page="2" data-word="2" placeholder="..."><div class="feedback-icon"></div></div>
+                    to go with him.
+                    It was a bit unexpected but Susan liked the idea at once.
+                    It was her <span class="word-to-change">SIXTEEN</span> <div class="input-container"><input type="text" class="answer-input" data-page="2" data-word="3" placeholder="..."><div class="feedback-icon"></div></div>
+                    birthday in a few days. And Susan thought
+                    it <span class="word-to-change">BE</span> <div class="input-container"><input type="text" class="answer-input" data-page="2" data-word="4" placeholder="..."><div class="feedback-icon"></div></div>
+                    fun to celebrate it abroad. However, there was one
+                    thing she wanted to clear up before the trip: "Are you going to be busy from
+                    morning till night? I <span class="word-to-change">NOT/WANT</span> <div class="input-container"><input type="text" class="answer-input" data-page="2" data-word="5" placeholder="..."><div class="feedback-icon"></div></div>
+                    to sit in the hotel all the time alone."
+                    "You won't have to," her father reassured Susan. "I <span class="word-to-change">PREPARE</span> <div class="input-container"><input type="text" class="answer-input" data-page="2" data-word="6" placeholder="..."><div class="feedback-icon"></div></div>
+                    all the project papers already. So, while our partners are studying them,
+                    we'll have plenty of time for sightseeing."
+                    "Great!" Susan ran up to her room to pack.
+                    "Remember to take some comfortable shoes. Otherwise your <span class="word-to-change">FOOT</span> <div class="input-container"><input type="text" class="answer-input" data-page="2" data-word="7" placeholder="..."><div class="feedback-icon"></div></div>
+                    will hurt after the long excursions." Her father's advice was always
+                    practical. Half an hour later everything <span class="word-to-change">PACK</span> <div class="input-container"><input type="text" class="answer-input" data-page="2" data-word="8" placeholder="..."><div class="feedback-icon"></div></div>
+                    in a suitcase and Susan called her best friend to tell her the news.
+                `,
+                words: [
+                    {
+                        base: "LATE",
+                        answer: "later",
+                        translation: "позже",
+                        explanation: "Сравнительная степень прилагательного late → later."
+                    },
+                    {
+                        base: "KNOW",
+                        answer: "knew",
+                        translation: "знала",
+                        explanation: "Past Simple неправильного глагола know → knew."
+                    },
+                    {
+                        base: "WANT",
+                        answer: "wanted",
+                        translation: "хочет (в косвенной речи)",
+                        explanation: "Past Simple для согласования времен в косвенной речи."
+                    },
+                    {
+                        base: "SIXTEEN",
+                        answer: "sixteenth",
+                        translation: "шестнадцатый",
+                        explanation: "Порядковое числительное. Sixteen → sixteenth (добавление -th)."
+                    },
+                    {
+                        base: "BE",
+                        answer: "would be",
+                        translation: "будет",
+                        explanation: "Условное наклонение для выражения будущего в прошлом."
+                    },
+                    {
+                        base: "NOT/WANT",
+                        answer: "do not want",
+                        translation: "не хочу",
+                        explanation: "Present Simple в отрицательной форме для выражения нежелания."
+                    },
+                    {
+                        base: "PREPARE",
+                        answer: "have prepared",
+                        translation: "подготовил",
+                        explanation: "Present Perfect для действия, завершенного к настоящему моменту."
+                    },
+                    {
+                        base: "FOOT",
+                        answer: "feet",
+                        translation: "ноги",
+                        explanation: "Множественное число foot → feet."
+                    },
+                    {
+                        base: "PACK",
+                        answer: "was packed",
+                        translation: "было упаковано",
+                        explanation: "Passive Voice в Past Simple."
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "Page 4: Cindy and the park",
+                content: `
+                    <div class="story-title"><i class="fas fa-tree"></i> Cindy liked parks. She took long walks in the nearby park almost every day.</div>
+                    Her classmates, however, <span class="word-to-change">NOT/SHARE</span> <div class="input-container"><input type="text" class="answer-input" data-page="3" data-word="0" placeholder="..."><div class="feedback-icon"></div></div>
+                    her interest
+                    and Cindy usually walked alone. Cindy's parents worried that she
+                    <span class="word-to-change">HAVE</span> <div class="input-container"><input type="text" class="answer-input" data-page="3" data-word="1" placeholder="..."><div class="feedback-icon"></div></div>
+                    no friends.
+                    "I wish you <span class="word-to-change">SPEND</span> <div class="input-container"><input type="text" class="answer-input" data-page="3" data-word="2" placeholder="..."><div class="feedback-icon"></div></div>
+                    more time with your classmates. Don't you
+                    feel bored in the park?"
+                    "It's ok, Mum, I just feel much <span class="word-to-change">GOOD</span> <div class="input-container"><input type="text" class="answer-input" data-page="3" data-word="3" placeholder="..."><div class="feedback-icon"></div></div>
+                    alone than with people
+                    who can't understand me," Cindy usually answered. "Parks are a lot more
+                    fun to spend time in than hanging out in a shopping centre."
+                    And her mother didn't know what to say.
+                    One day, Cindy returned from the park very excited.
+                    "Guess, who I met in the park!" she said, and she told her parents the whole
+                    story. "I <span class="word-to-change">WALK</span> <div class="input-container"><input type="text" class="answer-input" data-page="3" data-word="4" placeholder="..."><div class="feedback-icon"></div></div>
+                    along the central avenue when I saw a
+                    group of people. They <span class="word-to-change">BE</span> <div class="input-container"><input type="text" class="answer-input" data-page="3" data-word="5" placeholder="..."><div class="feedback-icon"></div></div>
+                    students of the Biology faculty of
+                    the university. They told <span class="word-to-change">I</span> <div class="input-container"><input type="text" class="answer-input" data-page="3" data-word="6" placeholder="..."><div class="feedback-icon"></div></div>
+                    about the plan to rearrange the park.
+                    A large lake is going to be made in the centre. There will be wild animals
+                    there like hares, squirrels and even <span class="word-to-change">FOX</span> <div class="input-container"><input type="text" class="answer-input" data-page="3" data-word="7" placeholder="..."><div class="feedback-icon"></div></div>.
+                    Yesterday,
+                    the plan <span class="word-to-change">APPROVE</span> <div class="input-container"><input type="text" class="answer-input" data-page="3" data-word="8" placeholder="..."><div class="feedback-icon"></div></div>
+                    by the City Council and work starts
+                    tomorrow. I want to join the volunteer team!"
+                `,
+                words: [
+                    {
+                        base: "NOT/SHARE",
+                        answer: "did not share",
+                        translation: "не разделяли",
+                        explanation: "Отрицательная форма Past Simple. Do not share → did not share."
+                    },
+                    {
+                        base: "HAVE",
+                        answer: "had",
+                        translation: "имеет",
+                        explanation: "Past Simple для согласования времен в косвенной речи после worried."
+                    },
+                    {
+                        base: "SPEND",
+                        answer: "spent",
+                        translation: "проводили",
+                        explanation: "Past Simple после wish для выражения сожаления о настоящем."
+                    },
+                    {
+                        base: "GOOD",
+                        answer: "better",
+                        translation: "лучше",
+                        explanation: "Сравнительная степень неправильного прилагательного good → better."
+                    },
+                    {
+                        base: "WALK",
+                        answer: "was walking",
+                        translation: "гуляла",
+                        explanation: "Past Continuous для длительного действия, прерванного другим действием."
+                    },
+                    {
+                        base: "BE",
+                        answer: "were",
+                        translation: "были",
+                        explanation: "Past Simple глагола to be для множественного числа."
+                    },
+                    {
+                        base: "I",
+                        answer: "me",
+                        translation: "мне",
+                        explanation: "Объектный падеж местоимения I → me."
+                    },
+                    {
+                        base: "FOX",
+                        answer: "foxes",
+                        translation: "лисы",
+                        explanation: "Множественное число существительного fox → foxes (добавление -es)."
+                    },
+                    {
+                        base: "APPROVE",
+                        answer: "was approved",
+                        translation: "был одобрен",
+                        explanation: "Passive Voice в Past Simple."
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: "Page 5: The thirsty camel",
+                content: `
+                    <div class="story-title"><i class="fas fa-camel"></i> The camel was very thirsty. His last drink had been weeks ago.</div>
+                    His feet sank in the hot sand and he <span class="word-to-change">CAN</span> <div class="input-container"><input type="text" class="answer-input" data-page="4" data-word="0" placeholder="..."><div class="feedback-icon"></div></div>
+                    hardly move.
+                    "When will I reach water?" he thought. "And I <span class="word-to-change">NOT/EAT</span> <div class="input-container"><input type="text" class="answer-input" data-page="4" data-word="1" placeholder="..."><div class="feedback-icon"></div></div>
+                    for ages."
+                    It was obvious that if the camel didn't find any water and food soon, he
+                    <span class="word-to-change">DIE</span> <div class="input-container"><input type="text" class="answer-input" data-page="4" data-word="2" placeholder="..."><div class="feedback-icon"></div></div>.
+                    He made a few steps toward another dune. It was <span class="word-to-change">EASY</span> <div class="input-container"><input type="text" class="answer-input" data-page="4" data-word="3" placeholder="..."><div class="feedback-icon"></div></div>
+                    to walk along the top of a hill, than along the bottom.
+                    At last he <span class="word-to-change">SEE</span> <div class="input-container"><input type="text" class="answer-input" data-page="4" data-word="4" placeholder="..."><div class="feedback-icon"></div></div>
+                    something green in the distance. Was it
+                    a mirage or an oasis? He hoped for the best and the hope helped <span class="word-to-change">HE</span> <div class="input-container"><input type="text" class="answer-input" data-page="4" data-word="5" placeholder="..."><div class="feedback-icon"></div></div>
+                    move faster. Soon, that distant green colour turned into real trees and grass.
+                    There <span class="word-to-change">BE</span> <div class="input-container"><input type="text" class="answer-input" data-page="4" data-word="6" placeholder="..."><div class="feedback-icon"></div></div>
+                    a small stream of water and some palm trees that gave
+                    shade. Their wide <span class="word-to-change">LEAF</span> <div class="input-container"><input type="text" class="answer-input" data-page="4" data-word="7" placeholder="..."><div class="feedback-icon"></div></div>
+                    could protect the camel from the sun's rays.
+                    Though the sun <span class="word-to-change">SHINE</span> <div class="input-container"><input type="text" class="answer-input" data-page="4" data-word="8" placeholder="..."><div class="feedback-icon"></div></div>,
+                    it didn't burn anymore. Unfortunately,
+                    it was impossible to stay there forever. A short rest and the camel had to
+                    move on towards his destination.
+                `,
+                words: [
+                    {
+                        base: "CAN",
+                        answer: "could",
+                        translation: "мог",
+                        explanation: "Past Simple модального глагола can → could."
+                    },
+                    {
+                        base: "NOT/EAT",
+                        answer: "have not eaten",
+                        translation: "не ел",
+                        explanation: "Present Perfect в отрицательной форме для действия, начавшегося в прошлом и продолжающегося до настоящего."
+                    },
+                    {
+                        base: "DIE",
+                        answer: "would die",
+                        translation: "умрет",
+                        explanation: "Условное наклонение в условном предложении второго типа."
+                    },
+                    {
+                        base: "EASY",
+                        answer: "easier",
+                        translation: "легче",
+                        explanation: "Сравнительная степень прилагательного easy → easier (y меняется на i)."
+                    },
+                    {
+                        base: "SEE",
+                        answer: "saw",
+                        translation: "увидел",
+                        explanation: "Past Simple неправильного глагола see → saw."
+                    },
+                    {
+                        base: "HE",
+                        answer: "him",
+                        translation: "ему",
+                        explanation: "Объектный падеж местоимения he → him."
+                    },
+                    {
+                        base: "BE",
+                        answer: "was",
+                        translation: "был",
+                        explanation: "Past Simple глагола to be для единственного числа."
+                    },
+                    {
+                        base: "LEAF",
+                        answer: "leaves",
+                        translation: "листья",
+                        explanation: "Множественное число существительного leaf → leaves (f меняется на v + es)."
+                    },
+                    {
+                        base: "SHINE",
+                        answer: "was shining",
+                        translation: "светило",
+                        explanation: "Past Continuous для описания погодных условий в прошлом."
+                    }
+                ]
+            }
+        ];
+
+        // Переменные состояния
+        let currentPageIndex = 0;
+        let userAnswers = [[], [], [], [], []];
+        let score = 0;
+        let pages = [];
+        let currentPageHasErrors = false;
+        let isReviewMode = false;
+        let allPagesCompleted = false;
+        
+        // Инициализация страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+        
+        function initializeApp() {
+            // Создаем глубокую копию данных страниц
+            resetPagesData();
+            
+            renderPages();
+            updateNavigation();
+            updateProgress();
+            
+            // Назначение обработчиков событий
+            document.getElementById('check-btn').addEventListener('click', checkAnswers);
+            document.getElementById('next-btn').addEventListener('click', goToNextPage);
+            document.getElementById('prev-page-btn').addEventListener('click', goToPrevPage);
+            document.getElementById('restart-btn').addEventListener('click', restartApp);
+            document.getElementById('restart-page-btn').addEventListener('click', restartCurrentPage);
+            document.getElementById('view-all-btn').addEventListener('click', enterReviewMode);
+            document.getElementById('restart-from-completion').addEventListener('click', restartApp);
+            document.getElementById('review-pages').addEventListener('click', enterReviewMode);
+            
+            // Обработчики для кнопок навигации по страницам
+            document.querySelectorAll('.page-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const pageIndex = parseInt(this.dataset.page);
+                    goToPage(pageIndex);
+                });
+            });
+        }
+        
+        // Сброс данных страниц
+        function resetPagesData() {
+            pages = JSON.parse(JSON.stringify(pagesData));
+            userAnswers = [[], [], [], [], []];
+            score = 0;
+            currentPageIndex = 0;
+            currentPageHasErrors = false;
+            isReviewMode = false;
+            allPagesCompleted = false;
+            
+            // Сбрасываем статус выполненных страниц
+            pages.forEach(page => {
+                page.completed = false;
+                page.unlocked = page.id === 1; // Только первая страница открыта изначально
+            });
+        }
+        
+        // Сброс текущей страницы
+        function restartCurrentPage() {
+            const pageIndex = currentPageIndex;
+            
+            // Сбрасываем ответы для текущей страницы
+            userAnswers[pageIndex] = [];
+            
+            // Сбрасываем статус завершения страницы
+            pages[pageIndex].completed = false;
+            
+            // Сбрасываем разблокировку следующих страниц
+            for (let i = pageIndex + 1; i < pages.length; i++) {
+                pages[i].unlocked = false;
+                pages[i].completed = false;
+            }
+            
+            // Скрываем кнопку "Следующая страница"
+            document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('check-btn').classList.remove('hidden');
+            
+            // Скрываем сообщение об ошибках
+            document.getElementById('error-message').style.display = 'none';
+            
+            // Перерисовываем страницы
+            renderPages();
+            updateNavigation();
+            updateProgress();
+            updateNavigationButtons();
+            
+            // Показываем сообщение о сбросе текущей страницы
+            showRestartPageMessage();
+        }
+        
+        // Отображение страниц
+        function renderPages() {
+            const container = document.getElementById('pages-container');
+            container.innerHTML = '';
+            
+            // Скрываем уведомление о режиме просмотра по умолчанию
+            document.getElementById('review-notice').style.display = 'none';
+            
+            pages.forEach((page, pageIndex) => {
+                const pageElement = document.createElement('div');
+                let className = `page`;
+                
+                // Определяем, активна ли страница
+                if (pageIndex === currentPageIndex) {
+                    className += ' active';
+                }
+                
+                if (page.completed) {
+                    className += ' completed';
+                }
+                
+                pageElement.className = className;
+                pageElement.id = `page-${pageIndex}`;
+                
+                // Статус страницы
+                const statusHtml = getPageStatusHtml(page, pageIndex);
+                
+                // Создаем содержимое страницы
+                let pageHTML = `
+                    <div class="task-status">${statusHtml}</div>
+                    <h3><span class="page-number">${page.id}</span> ${page.title}</h3>
+                    <div class="text-content">
+                `;
+                
+                // Проверяем, в каком режиме показывать страницу
+                if (isReviewMode || allPagesCompleted) {
+                    // В режиме просмотра или после завершения показываем правильные ответы
+                    let reviewContent = page.content;
+                    
+                    // Заменяем инпуты на правильные ответы
+                    page.words.forEach((word, wordIndex) => {
+                        const answer = word.answer;
+                        const inputRegex = new RegExp(`<div class="input-container"><input type="text" class="answer-input" data-page="${pageIndex}" data-word="${wordIndex}" placeholder="..."><div class="feedback-icon"></div></div>`);
+                        reviewContent = reviewContent.replace(inputRegex, `<span class="correct-answer">${answer}</span>`);
+                    });
+                    
+                    pageHTML += reviewContent;
+                    
+                    // Показываем уведомление о режиме просмотра
+                    if (pageIndex === currentPageIndex) {
+                        document.getElementById('review-notice').style.display = 'block';
+                    }
+                } else if (pageIndex === currentPageIndex) {
+                    // Текущая страница в режиме выполнения
+                    pageHTML += page.content;
+                } else if (page.completed) {
+                    // Завершенная страница (но не текущая)
+                    let completedContent = page.content;
+                    
+                    // Показываем правильные ответы для завершенных страниц
+                    page.words.forEach((word, wordIndex) => {
+                        const answer = word.answer;
+                        const inputRegex = new RegExp(`<div class="input-container"><input type="text" class="answer-input" data-page="${pageIndex}" data-word="${wordIndex}" placeholder="..."><div class="feedback-icon"></div></div>`);
+                        completedContent = completedContent.replace(inputRegex, `<span class="correct-answer">${answer}</span>`);
+                    });
+                    
+                    pageHTML += completedContent;
+                } else {
+                    // Неактивная и незавершенная страница
+                    let inactiveContent = page.content;
+                    
+                    // Заменяем инпуты на [...]
+                    const inputRegex = /<div class="input-container"><input type="text" class="answer-input" data-page="\d+" data-word="\d+" placeholder="..."><div class="feedback-icon"><\/div><\/div>/g;
+                    inactiveContent = inactiveContent.replace(inputRegex, `[...]`);
+                    
+                    pageHTML += inactiveContent;
+                }
+                
+                pageHTML += `</div>`;
+                
+                // Добавляем блок с подсказками только для активной страницы в режиме выполнения
+                if (pageIndex === currentPageIndex && !isReviewMode && !allPagesCompleted) {
+                    pageHTML += `
+                        <div class="hints-section">
+                            <p><i class="fas fa-lightbulb"></i> Words to transform:</p>
+                            <div class="word-list">
+                    `;
+                    
+                    page.words.forEach((word, wordIndex) => {
+                        pageHTML += `<div class="word-item">${word.base}</div>`;
+                    });
+                    
+                    pageHTML += `</div></div>`;
+                }
+                
+                // Добавляем пояснения для режима просмотра или после проверки
+                if ((isReviewMode || allPagesCompleted) && page.completed) {
+                    // В режиме просмотра показываем все пояснения
+                    page.words.forEach((word, wordIndex) => {
+                        pageHTML += `
+                            <div class="explanation show">
+                                <h4><i class="fas fa-info-circle"></i> Explanation for word <span class="word-to-change">${word.base}</span> → <span class="correct-answer">${word.answer}</span></h4>
+                                <div class="explanation-content">
+                                    <div class="translation">
+                                        <h5><i class="fas fa-language"></i> Translation and meaning:</h5>
+                                        <p><strong>${word.answer}</strong> — ${word.translation}</p>
+                                    </div>
+                                    <div class="word-rule">
+                                        <h5><i class="fas fa-graduation-cap"></i> Word formation rule:</h5>
+                                        <p>${word.explanation}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                } else if (pageIndex === currentPageIndex && !isReviewMode && !allPagesCompleted) {
+                    // В режиме выполнения добавляем контейнеры для пояснений
+                    page.words.forEach((word, wordIndex) => {
+                        pageHTML += `<div class="explanation" id="explanation-${pageIndex}-${wordIndex}"></div>`;
+                    });
+                }
+                
+                pageElement.innerHTML = pageHTML;
+                container.appendChild(pageElement);
+            });
+            
+            // Заполняем поля ввода сохраненными ответами (только для активной страницы в режиме выполнения)
+            if (!isReviewMode && !allPagesCompleted && currentPageIndex < pages.length) {
+                const inputs = document.querySelectorAll('.answer-input');
+                inputs.forEach(input => {
+                    const pageIndex = parseInt(input.dataset.page);
+                    const wordIndex = parseInt(input.dataset.word);
+                    
+                    if (pageIndex !== currentPageIndex) return;
+                    
+                    if (userAnswers[pageIndex] && userAnswers[pageIndex][wordIndex]) {
+                        input.value = userAnswers[pageIndex][wordIndex];
+                    } else {
+                        input.value = '';
+                    }
+                    
+                    // Восстанавливаем стили для уже проверенных ответов
+                    if (input.value && pages[pageIndex] && pages[pageIndex].words[wordIndex]) {
+                        const correctAnswer = pages[pageIndex].words[wordIndex].answer.toLowerCase();
+                        const userAnswer = input.value.trim().toLowerCase();
+                        
+                        if (userAnswer === correctAnswer) {
+                            input.classList.add('correct');
+                            input.classList.remove('incorrect');
+                            const icon = input.parentElement.querySelector('.feedback-icon');
+                            if (icon) {
+                                icon.className = 'feedback-icon check-icon';
+                                icon.innerHTML = '<i class="fas fa-check-circle"></i>';
+                            }
+                        } else if (userAnswers[pageIndex][wordIndex]) {
+                            // Если ответ был проверен и неверен
+                            input.classList.add('incorrect');
+                            input.classList.remove('correct');
+                            const icon = input.parentElement.querySelector('.feedback-icon');
+                            if (icon) {
+                                icon.className = 'feedback-icon times-icon';
+                                icon.innerHTML = '<i class="fas fa-times-circle"></i>';
+                            }
+                        }
+                    }
+                });
+                
+                // Обработчики событий для полей ввода
+                document.querySelectorAll('.answer-input').forEach(input => {
+                    input.addEventListener('input', function() {
+                        const pageIndex = parseInt(this.dataset.page);
+                        const wordIndex = parseInt(this.dataset.word);
+                        
+                        if (pageIndex !== currentPageIndex) return;
+                        
+                        if (!userAnswers[pageIndex]) {
+                            userAnswers[pageIndex] = [];
+                        }
+                        
+                        userAnswers[pageIndex][wordIndex] = this.value.trim();
+                        
+                        // Сбрасываем стили при изменении ответа
+                        this.classList.remove('correct', 'incorrect');
+                        
+                        // Сбрасываем иконки обратной связи
+                        const icon = this.parentElement.querySelector('.feedback-icon');
+                        if (icon) {
+                            icon.className = 'feedback-icon';
+                            icon.innerHTML = '';
+                        }
+                        
+                        // Скрываем пояснение
+                        const explanation = document.getElementById(`explanation-${pageIndex}-${wordIndex}`);
+                        if (explanation) explanation.classList.remove('show');
+                        
+                        // Активируем кнопку проверки если все поля заполнены
+                        enableCheckButtonIfReady();
+                        
+                        // Сбрасываем статус ошибок при редактировании
+                        currentPageHasErrors = false;
+                        updatePageStatus(pageIndex);
+                    });
+                });
+                
+                enableCheckButtonIfReady();
+            }
+            
+            // Обновляем отображение кнопок навигации
+            updateNavigationButtons();
+        }
+        
+        // Получить HTML для статуса страницы
+        function getPageStatusHtml(page, pageIndex) {
+            const answers = userAnswers[pageIndex] || [];
+            
+            if (page.completed) {
+                return `<span class="status-correct"><i class="fas fa-check-circle"></i> Completed</span>`;
+            }
+            
+            if (!answers.length || answers.every(a => !a)) {
+                return `<span class="status-empty"><i class="far fa-clock"></i> Not checked</span>`;
+            }
+            
+            // Проверяем, есть ли ошибки
+            let hasErrors = false;
+            let allChecked = true;
+            
+            if (pages[pageIndex] && pages[pageIndex].words) {
+                for (let i = 0; i < pages[pageIndex].words.length; i++) {
+                    const userAnswer = answers[i] || '';
+                    if (!userAnswer) {
+                        allChecked = false;
+                        break;
+                    }
+                    
+                    const correctAnswer = pages[pageIndex].words[i].answer.toLowerCase();
+                    if (userAnswer.toLowerCase() !== correctAnswer) {
+                        hasErrors = true;
+                        break;
+                    }
+                }
+            }
+            
+            if (!allChecked) {
+                return `<span class="status-empty"><i class="far fa-clock"></i> Not checked</span>`;
+            } else if (hasErrors) {
+                return `<span class="status-incorrect"><i class="fas fa-times-circle"></i> Has errors</span>`;
+            } else {
+                return `<span class="status-correct"><i class="fas fa-check-circle"></i> All correct!</span>`;
+            }
+        }
+        
+        // Обновление статуса страницы
+        function updatePageStatus(pageIndex) {
+            const pageElement = document.getElementById(`page-${pageIndex}`);
+            if (!pageElement) return;
+            
+            const statusElement = pageElement.querySelector('.task-status');
+            if (statusElement) {
+                statusElement.innerHTML = getPageStatusHtml(pages[pageIndex], pageIndex);
+            }
+        }
+        
+        // Активация кнопки проверки если все поля заполнены
+        function enableCheckButtonIfReady() {
+            if (isReviewMode || allPagesCompleted) {
+                document.getElementById('check-btn').disabled = true;
+                return;
+            }
+            
+            const currentPage = pages[currentPageIndex];
+            if (!currentPage) return;
+            
+            let allFilled = true;
+            
+            for (let i = 0; i < currentPage.words.length; i++) {
+                const userAnswer = userAnswers[currentPageIndex] && userAnswers[currentPageIndex][i] || '';
+                if (!userAnswer) {
+                    allFilled = false;
+                    break;
+                }
+            }
+            
+            document.getElementById('check-btn').disabled = !allFilled;
+        }
+        
+        // Проверка ответов
+        function checkAnswers() {
+            const currentPage = pages[currentPageIndex];
+            if (!currentPage) return;
+            
+            let allCorrect = true;
+            currentPageHasErrors = false;
+            
+            currentPage.words.forEach((word, wordIndex) => {
+                const userAnswer = userAnswers[currentPageIndex] && userAnswers[currentPageIndex][wordIndex] || '';
+                const isCorrect = userAnswer.toLowerCase() === word.answer.toLowerCase();
+                
+                // Находим все инпуты для этого слова
+                const inputs = document.querySelectorAll(`.answer-input[data-page="${currentPageIndex}"][data-word="${wordIndex}"]`);
+                
+                inputs.forEach(input => {
+                    const icon = input.parentElement.querySelector('.feedback-icon');
+                    
+                    if (isCorrect) {
+                        input.classList.add('correct');
+                        input.classList.remove('incorrect');
+                        if (icon) {
+                            icon.className = 'feedback-icon check-icon';
+                            icon.innerHTML = '<i class="fas fa-check-circle"></i>';
+                        }
+                    } else {
+                        allCorrect = false;
+                        currentPageHasErrors = true;
+                        input.classList.add('incorrect');
+                        input.classList.remove('correct');
+                        if (icon) {
+                            icon.className = 'feedback-icon times-icon';
+                            icon.innerHTML = '<i class="fas fa-times-circle"></i>';
+                        }
+                    }
+                });
+                
+                // Показываем/скрываем пояснение
+                const explanation = document.getElementById(`explanation-${currentPageIndex}-${wordIndex}`);
+                if (explanation) {
+                    if (!isCorrect && userAnswer) {
+                        explanation.innerHTML = `
+                            <h4><i class="fas fa-info-circle"></i> Explanation for word <span class="word-to-change">${word.base}</span>:</h4>
+                            <div class="explanation-content">
+                                <div class="translation">
+                                    <h5><i class="fas fa-language"></i> Translation and meaning:</h5>
+                                    <p><strong>${word.answer}</strong> — ${word.translation}</p>
+                                    <p>Your answer: <span class="user-answer">${userAnswer}</span></p>
+                                    <p>Correct answer: <span class="correct-answer">${word.answer}</span></p>
+                                </div>
+                                <div class="word-rule">
+                                    <h5><i class="fas fa-graduation-cap"></i> Word formation rule:</h5>
+                                    <p>${word.explanation}</p>
+                                </div>
+                            </div>
+                        `;
+                        explanation.classList.add('show');
+                    } else if (isCorrect) {
+                        explanation.innerHTML = `
+                            <h4><i class="fas fa-check-circle" style="color: #40c057;"></i> Correct! Word <span class="word-to-change">${word.base}</span> → <span class="correct-answer">${word.answer}</span></h4>
+                            <div class="explanation-content">
+                                <div class="translation">
+                                    <h5><i class="fas fa-language"></i> Translation:</h5>
+                                    <p>${word.translation}</p>
+                                </div>
+                                <div class="word-rule">
+                                    <h5><i class="fas fa-graduation-cap"></i> Rule:</h5>
+                                    <p>${word.explanation.split('. ')[0]}.</p>
+                                </div>
+                            </div>
+                        `;
+                        explanation.classList.add('show');
+                    } else {
+                        explanation.classList.remove('show');
+                    }
+                }
+            });
+            
+            // Обновляем статус страницы
+            updatePageStatus(currentPageIndex);
+            
+            // Если все правильно, отмечаем страницу как выполненную
+            if (allCorrect) {
+                pages[currentPageIndex].completed = true;
+                
+                // Разблокируем следующую страницу
+                if (currentPageIndex < pages.length - 1) {
+                    pages[currentPageIndex + 1].unlocked = true;
+                }
+                
+                document.getElementById('check-btn').classList.add('hidden');
+                document.getElementById('next-btn').classList.remove('hidden');
+                document.getElementById('error-message').style.display = 'none';
+                
+                // Начисляем баллы за правильное выполнение страницы
+                score += 10;
+                
+                // Обновляем навигацию
+                updateNavigation();
+                
+                // Проверяем, завершены ли все страницы
+                checkIfAllPagesCompleted();
+            } else {
+                // Если есть ошибки, показываем сообщение
+                document.getElementById('check-btn').classList.remove('hidden');
+                document.getElementById('next-btn').classList.add('hidden');
+                document.getElementById('error-message').style.display = 'block';
+                
+                // Показываем уведомление об ошибках
+                showErrorNotification();
+            }
+        }
+        
+        // Проверить, завершены ли все страницы
+        function checkIfAllPagesCompleted() {
+            allPagesCompleted = pages.every(page => page.completed);
+            
+            if (allPagesCompleted) {
+                // Показываем кнопку "Просмотреть все"
+                document.getElementById('view-all-btn').classList.remove('hidden');
+                
+                // Разблокируем все страницы для просмотра
+                pages.forEach(page => {
+                    page.unlocked = true;
+                });
+                
+                // Обновляем навигацию
+                updateNavigation();
+                
+                // Показываем сообщение о завершении через 1 секунду
+                setTimeout(() => {
+                    showCompletionMessage();
+                }, 1000);
+            }
+        }
+        
+        // Показать уведомление об ошибках
+        function showErrorNotification() {
+            // Создаем временное сообщение
+            const message = document.createElement('div');
+            message.innerHTML = `
+                <div style="position: fixed; top: 20px; right: 20px; background-color: #fa5252; color: white; padding: 15px 25px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 1000; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Errors found! Fix them to continue.</span>
+                </div>
+            `;
+            document.body.appendChild(message);
+            
+            // Удаляем сообщение через 3 секунды
+            setTimeout(() => {
+                message.remove();
+            }, 3000);
+        }
+        
+        // Переход к следующей странице
+        function goToNextPage() {
+            // Переходим к следующей странице только если нет ошибок
+            if (currentPageHasErrors) {
+                document.getElementById('error-message').style.display = 'block';
+                return;
+            }
+            
+            currentPageIndex++;
+            
+            // Если страницы закончились, показываем сообщение о завершении
+            if (currentPageIndex >= pages.length) {
+                showCompletionMessage();
+                return;
+            }
+            
+            // Обновляем отображение
+            renderPages();
+            updateProgress();
+            updateNavigation();
+            
+            // Обновляем кнопки
+            document.getElementById('check-btn').classList.remove('hidden');
+            document.getElementById('check-btn').disabled = true;
+            document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('error-message').style.display = 'none';
+            
+            // Обновляем кнопки навигации
+            updateNavigationButtons();
+            
+            // Прокручиваем к странице
+            document.getElementById(`page-${currentPageIndex}`).scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Переход к предыдущей странице
+        function goToPrevPage() {
+            if (currentPageIndex > 0) {
+                currentPageIndex--;
+                renderPages();
+                updateProgress();
+                updateNavigation();
+                updateNavigationButtons();
+                
+                // Прокручиваем к странице
+                document.getElementById(`page-${currentPageIndex}`).scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        
+        // Переход к конкретной странице
+        function goToPage(pageIndex) {
+            // Проверяем, разблокирована ли страница
+            if (!pages[pageIndex].unlocked && !isReviewMode && !allPagesCompleted) {
+                return;
+            }
+            
+            currentPageIndex = pageIndex;
+            
+            // Если все страницы завершены, автоматически включаем режим просмотра
+            if (allPagesCompleted) {
+                isReviewMode = true;
+            }
+            
+            renderPages();
+            updateProgress();
+            updateNavigation();
+            updateNavigationButtons();
+            
+            // Прокручиваем к странице
+            document.getElementById(`page-${pageIndex}`).scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Обновление навигации
+        function updateNavigation() {
+            const pageButtons = document.querySelectorAll('.page-btn');
+            
+            pageButtons.forEach((btn, index) => {
+                const page = pages[index];
+                
+                // Сбрасываем классы
+                btn.classList.remove('active', 'completed', 'locked');
+                
+                // Добавляем нужные классы
+                if (index === currentPageIndex) {
+                    btn.classList.add('active');
+                }
+                
+                if (page.completed) {
+                    btn.classList.add('completed');
+                }
+                
+                if (!page.unlocked && !isReviewMode && !allPagesCompleted) {
+                    btn.classList.add('locked');
+                    btn.innerHTML = `<i class="fas fa-lock"></i> Page ${index + 1}`;
+                } else {
+                    btn.innerHTML = `<i class="fas fa-file-alt"></i> Page ${index + 1}`;
+                }
+            });
+        }
+        
+        // Обновление кнопок навигации
+        function updateNavigationButtons() {
+            // Кнопка "Предыдущая страница"
+            if (currentPageIndex > 0 && !isReviewMode && !allPagesCompleted) {
+                document.getElementById('prev-page-btn').classList.remove('hidden');
+            } else {
+                document.getElementById('prev-page-btn').classList.add('hidden');
+            }
+            
+            // Кнопка "Просмотреть все" (показываем, если есть выполненные страницы)
+            const hasCompletedPages = pages.some(page => page.completed);
+            if (hasCompletedPages && !isReviewMode && !allPagesCompleted) {
+                document.getElementById('view-all-btn').classList.remove('hidden');
+            } else {
+                document.getElementById('view-all-btn').classList.add('hidden');
+            }
+            
+            // Скрываем кнопки проверки в режиме просмотра
+            if (isReviewMode || allPagesCompleted) {
+                document.getElementById('check-btn').classList.add('hidden');
+                document.getElementById('next-btn').classList.add('hidden');
+                document.getElementById('restart-page-btn').classList.add('hidden');
+                document.getElementById('restart-btn').classList.add('hidden');
+            } else {
+                document.getElementById('restart-page-btn').classList.remove('hidden');
+                document.getElementById('restart-btn').classList.remove('hidden');
+            }
+        }
+        
+        // Войти в режим просмотра всех страниц
+        function enterReviewMode() {
+            isReviewMode = true;
+            
+            // В режиме просмотра разблокируем все страницы
+            pages.forEach(page => {
+                page.unlocked = true;
+            });
+            
+            renderPages();
+            updateNavigation();
+            updateNavigationButtons();
+            
+            // Прокручиваем к первой странице
+            setTimeout(() => {
+                document.getElementById(`page-0`).scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+        
+        // Показать сообщение о завершении
+        function showCompletionMessage() {
+            document.getElementById('pages-container').classList.add('hidden');
+            document.getElementById('check-btn').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('prev-page-btn').classList.add('hidden');
+            document.getElementById('restart-btn').classList.add('hidden');
+            document.getElementById('restart-page-btn').classList.add('hidden');
+            document.getElementById('view-all-btn').classList.add('hidden');
+            document.getElementById('progress-container').classList.add('hidden');
+            document.getElementById('progress-text').classList.add('hidden');
+            document.getElementById('error-message').style.display = 'none';
+            document.getElementById('page-navigation').classList.add('hidden');
+            document.getElementById('navigation-controls').classList.add('hidden');
+            document.getElementById('review-notice').style.display = 'none';
+            
+            // Показываем результат
+            const maxScore = pages.length * 10;
+            document.getElementById('score-display').innerHTML = 
+                `Your score: ${score} out of ${maxScore} points (${Math.round(score/maxScore*100)}%)`;
+            document.getElementById('completion-message').style.display = 'block';
+        }
+        
+        // Начать заново
+        function restartApp() {
+            // Полностью сбрасываем все данные
+            resetPagesData();
+            
+            // Скрываем сообщение о завершении
+            document.getElementById('completion-message').style.display = 'none';
+            document.getElementById('pages-container').classList.remove('hidden');
+            document.getElementById('restart-btn').classList.remove('hidden');
+            document.getElementById('restart-page-btn').classList.remove('hidden');
+            document.getElementById('progress-container').classList.remove('hidden');
+            document.getElementById('progress-text').classList.remove('hidden');
+            document.getElementById('error-message').style.display = 'none';
+            document.getElementById('page-navigation').classList.remove('hidden');
+            document.getElementById('navigation-controls').classList.remove('hidden');
+            document.getElementById('review-notice').style.display = 'none';
+            
+            // Восстанавливаем кнопки
+            document.getElementById('check-btn').classList.remove('hidden');
+            document.getElementById('check-btn').disabled = true;
+            document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('prev-page-btn').classList.add('hidden');
+            document.getElementById('view-all-btn').classList.add('hidden');
+            
+            // Перерисовываем страницы
+            renderPages();
+            updateNavigation();
+            updateProgress();
+            updateNavigationButtons();
+            
+            // Прокручиваем к первой странице
+            setTimeout(() => {
+                document.getElementById(`page-0`).scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+            
+            // Показываем сообщение о перезапуске
+            showRestartMessage();
+        }
+        
+        // Показать сообщение о перезапуске страницы
+        function showRestartPageMessage() {
+            // Создаем временное сообщение
+            const message = document.createElement('div');
+            message.innerHTML = `
+                <div style="position: fixed; top: 20px; right: 20px; background-color: #ffa94d; color: white; padding: 15px 25px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 1000; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-redo"></i>
+                    <span>Page ${currentPageIndex + 1} restarted!</span>
+                </div>
+            `;
+            document.body.appendChild(message);
+            
+            // Удаляем сообщение через 2 секунды
+            setTimeout(() => {
+                message.remove();
+            }, 2000);
+        }
+        
+        // Показать сообщение о перезапуске
+        function showRestartMessage() {
+            // Создаем временное сообщение
+            const message = document.createElement('div');
+            message.innerHTML = `
+                <div style="position: fixed; top: 20px; right: 20px; background-color: #51cf66; color: white; padding: 15px 25px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 1000; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-redo"></i>
+                    <span>Exercise restarted!</span>
+                </div>
+            `;
+            document.body.appendChild(message);
+            
+            // Удаляем сообщение через 2 секунды
+            setTimeout(() => {
+                message.remove();
+            }, 2000);
+        }
+        
+        // Обновление прогресс-бара
+        function updateProgress() {
+            const progress = ((currentPageIndex + 1) / pages.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            document.getElementById('progress-text').textContent = `Page ${currentPageIndex + 1} of ${pages.length}`;
+        }
+    </script>
+</body>
+</html>
